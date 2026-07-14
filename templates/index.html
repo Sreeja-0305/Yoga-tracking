@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Yoga Tracker | Real-Time Pose Correction</title>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Google Font for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ============================= -->
+    <!-- Navigation Bar                -->
+    <!-- ============================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">🧘 AI&nbsp;Yoga&nbsp;Tracker</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#start" class="nav-cta">Start Session</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        </div>
+    </header>
+
+    <!-- ============================= -->
+    <!-- Hero / Home Section           -->
+    <!-- ============================= -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Perfect Your Yoga Practice with AI</h1>
+            <p>
+                Real-time posture detection powered by Computer Vision.
+                Get instant feedback on your alignment for five classic
+                yoga poses — right from your webcam, no wearables required.
+            </p>
+            <button id="startBtn" class="btn-primary">Start Yoga Session</button>
+            <p id="statusMessage" class="status-message"></p>
+        </div>
+        <div class="hero-graphic">
+            <div class="pose-icon">🧘‍♀️</div>
+        </div>
+    </section>
+
+    <!-- ============================= -->
+    <!-- About Section                 -->
+    <!-- ============================= -->
+    <section id="about" class="about">
+        <h2>About the Project</h2>
+        <p class="section-subtitle">How the AI Yoga Tracking System works</p>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>1. Detect</h3>
+                <p>
+                    MediaPipe Pose analyzes your webcam feed frame-by-frame
+                    and locates 33 key body landmarks — shoulders, elbows,
+                    hips, knees, and more.
+                </p>
+            </div>
+            <div class="about-card">
+                <h3>2. Analyze</h3>
+                <p>
+                    Using simple geometry, the system calculates the angles
+                    between your joints and compares them against the ideal
+                    angles for each yoga pose.
+                </p>
+            </div>
+            <div class="about-card">
+                <h3>3. Feedback</h3>
+                <p>
+                    A live overlay displays the detected pose name, whether
+                    your form is correct, a hold timer, and helpful tips —
+                    all in real time.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================= -->
+    <!-- Features Section              -->
+    <!-- ============================= -->
+    <section id="features" class="features">
+        <h2>Features</h2>
+        <p class="section-subtitle">Everything you need for a smarter yoga practice</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🦴</span>
+                <h3>Skeleton Tracking</h3>
+                <p>Live MediaPipe skeleton overlay drawn directly on your webcam feed.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🧘</span>
+                <h3>5 Yoga Poses</h3>
+                <p>Recognizes Mountain, Tree, Warrior II, Cobra, and Downward Dog poses.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">✅</span>
+                <h3>Posture Correction</h3>
+                <p>Instantly tells you if your form is correct, plus tips to fix it.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⏱️</span>
+                <h3>Hold Timer</h3>
+                <p>Tracks how long you sustain a correct pose to build endurance.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>Live FPS Counter</h3>
+                <p>Monitors real-time performance of the detection pipeline.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔒</span>
+                <h3>Privacy First</h3>
+                <p>All processing happens locally on your machine — no video is uploaded anywhere.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================= -->
+    <!-- Start Session Section         -->
+    <!-- ============================= -->
+    <section id="start" class="start-session">
+        <h2>Ready to Begin?</h2>
+        <p>
+            Click below to launch your webcam and start practicing.
+            A new window will open showing your live pose feedback.
+            Press <strong>'Q'</strong> anytime to end the session.
+        </p>
+        <button id="startBtn2" class="btn-primary">Start Yoga Session</button>
+        <ul class="pose-list">
+            <li>🧍 Mountain Pose (Tadasana)</li>
+            <li>🌳 Tree Pose (Vrikshasana)</li>
+            <li>🗡️ Warrior II</li>
+            <li>🐍 Cobra Pose</li>
+            <li>🐕 Downward Dog</li>
+        </ul>
+    </section>
+
+    <!-- ============================= -->
+    <!-- Footer                        -->
+    <!-- ============================= -->
+    <footer class="footer">
+        <p>&copy; 2026 AI-Based Yoga Tracking System. Built with Flask, OpenCV &amp; MediaPipe.</p>
+        <p class="footer-sub">A college mini-project demonstrating real-time computer vision.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
